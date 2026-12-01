@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.DS_Store
+
+# Data and outputs (reproducible, so not versioned)
+data/raw/*
+!data/raw/.gitkeep
+*.db
+output/
+
+
