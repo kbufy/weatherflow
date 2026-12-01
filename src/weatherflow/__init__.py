@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from weatherflow!")
+"""weatherflow: download daily weather, store it in SQLite, report it in Excel."""

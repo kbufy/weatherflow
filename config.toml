@@ -1,0 +1,28 @@
+[api]
+base_url = "https://archive-api.open-meteo.com/v1/archive"
+timeout_seconds = 30
+
+[period]
+start_date = 2024-01-01
+end_date = 2024-12-31
+
+[paths]
+raw_dir = "data/raw"
+database = "data/weather.db"
+report_dir = "output"
+
+[[cities]]
+name = "Warsaw"
+latitude = 52.23
+longtitude = 21.01
+
+[[cities]]
+name = "Lisbon"
+latitude = 38.72
+longtitude = -9.14
+
+[[cities]]
+name = "Oslo"
+latitude = 59.91
+longtitude = 10.75
+
