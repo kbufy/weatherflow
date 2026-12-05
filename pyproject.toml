@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Weather channel"
 readme = "README.md"
 authors = [
-    { name = "Ronaldo" }
+    { name = "Mateusz" }
 ]
 requires-python = ">=3.11"
 dependencies = [

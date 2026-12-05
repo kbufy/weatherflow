@@ -27,7 +27,7 @@ class Settings:
     cities: tuple[City, ...]
 
 
-def load_settings(config_path:Path) -> Settings:
+def load_settings(config_path: Path) -> Settings:
     """Read the config file and check it makes sense before anything else runs."""
     with config_path.open("rb") as f:
         raw = tomllib.load(f)
@@ -47,12 +47,10 @@ def load_settings(config_path:Path) -> Settings:
     return settings
 
 
-def _validate(settings:Settings) -> None:
+def _validate(settings: Settings) -> None:
     if settings.start_date > settings.end_date:
-        raise ValueError(f"start_date ({settings.start_date})"
-                         f" is after end_date ({settings.end_date})")
+        raise ValueError(
+            f"start_date ({settings.start_date}) is after end_date ({settings.end_date})"
+        )
     if not settings.cities:
         raise ValueError("config must list at least one city")
-
-
-

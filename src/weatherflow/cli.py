@@ -14,7 +14,7 @@ logger = logging.getLogger("weatherflow")
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="weatherflow",
-        description="Download daily weather data, store it in SQLite and build an Excel report."
+        description="Download daily weather data, store it in SQLite and build an Excel report.",
     )
     parser.add_argument(
         "--config",
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
-        datefmt="%H:%M:%S"
+        datefmt="%H:%M:%S",
     )
 
     if not args.config.is_file():
@@ -52,5 +52,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "show-config":
         show_config(settings)
+
+    logger.debug("Loaded config from %s", args.config.resolve())
 
     return 0
