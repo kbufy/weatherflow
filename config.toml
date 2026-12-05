@@ -26,3 +26,8 @@ name = "Oslo"
 latitude = 59.91
 longtitude = 10.75
 
+[[cities]]
+name = "Rome"
+latitude = 41.90
+longtitude = 12.50
+
