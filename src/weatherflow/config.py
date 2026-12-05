@@ -1,4 +1,4 @@
-"""Load setting from config.toml into typed, read-only objects."""
+"""Load settings from config.toml into typed, read-only objects."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 class City:
     name: str
     latitude: float
-    longtitude: float
+    longitude: float
 
 
 @dataclass(frozen=True)

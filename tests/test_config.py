@@ -22,11 +22,11 @@ report_dir = "output"
 [[cities]]
 name = "Warsaw"
 latitude = 52.23
-longtitude = 21.01
+longitude = 21.01
 """
 
 
-def write_config(folder: Path, text: str):
+def write_config(folder: Path, text: str) -> Path:
     path = folder / "config.toml"
     path.write_text(text, encoding="utf-8")
     return path

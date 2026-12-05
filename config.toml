@@ -14,20 +14,20 @@ report_dir = "output"
 [[cities]]
 name = "Warsaw"
 latitude = 52.23
-longtitude = 21.01
+longitude = 21.01
 
 [[cities]]
 name = "Lisbon"
 latitude = 38.72
-longtitude = -9.14
+longitude = -9.14
 
 [[cities]]
 name = "Oslo"
 latitude = 59.91
-longtitude = 10.75
+longitude = 10.75
 
 [[cities]]
 name = "Rome"
 latitude = 41.90
-longtitude = 12.50
+longitude = 12.50
 

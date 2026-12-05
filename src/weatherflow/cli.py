@@ -49,10 +49,9 @@ def main(argv: list[str] | None = None) -> int:
         logger.error("Config file not found: %s", args.config)
         return 1
     settings = load_settings(args.config)
+    logger.debug("Loaded config from %s", args.config.resolve())
 
     if args.command == "show-config":
         show_config(settings)
-
-    logger.debug("Loaded config from %s", args.config.resolve())
 
     return 0
