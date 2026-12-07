@@ -10,6 +10,7 @@ wheels/
 .venv
 .DS_Store
 .idea
+scratch.py
 
 # Data and outputs (reproducible, so not versioned)
 data/raw/*
