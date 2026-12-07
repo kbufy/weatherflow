@@ -7,6 +7,7 @@ import logging
 from pathlib import Path
 
 from weatherflow.config import Settings, load_settings
+from weatherflow.extract import fetch_all
 
 logger = logging.getLogger("weatherflow")
 
@@ -26,6 +27,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("show-config", help="print the settings and exit")
+
+    fetch = commands.add_parser("fetch", help="download raw weather data for every city")
+    fetch.add_argument("--force", action="store_true", help="download again even if files exist")
 
     return parser
 
@@ -53,5 +57,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "show-config":
         show_config(settings)
+    elif args.command == "fetch":
+        failures = fetch_all(settings, force=args.force)
+        if failures:
+            logger.error("%d of %d cities failed", failures, len(settings.cities))
+            return 1
 
     return 0
