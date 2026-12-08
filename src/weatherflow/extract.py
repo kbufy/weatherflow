@@ -19,30 +19,31 @@ DAILY_VARIABLES = (
     "temperature_2m_min",
     "precipitation_sum",
     "wind_speed_10m_max",
-    "sunshine_duration"
+    "sunshine_duration",
 )
 
-def build_params(city: City, start: date, end: date) -> dict[str, str | float]:
 
+def build_params(city: City, start: date, end: date) -> dict[str, str | float]:
+    """Query parameters for one city and period, exactly as the API expects them."""
     return {
         "latitude": city.latitude,
         "longitude": city.longitude,
         "start_date": start.isoformat(),
         "end_date": end.isoformat(),
         "daily": ",".join(DAILY_VARIABLES),
-        "timezone": "auto"
+        "timezone": "auto",
     }
 
 
 def raw_path(raw_dir: Path, city: City, start: date, end: date) -> Path:
-
+    """Where the raw file for one city and period lives: warsaw_2024-01-01_2024-12-31.json."""
     slug = city.name.lower().replace(" ", "_")
 
     return raw_dir / f"{slug}_{start.isoformat()}_{end.isoformat()}.json"
 
 
 def fetch_city(session: requests.Session, settings: Settings, city: City) -> dict[str, Any]:
-
+    """Download one city's daily weather and return the API's answer as a dict."""
     params = build_params(city=city, start=settings.start_date, end=settings.end_date)
     response = session.get(settings.base_url, params=params, timeout=settings.timeout_seconds)
 
@@ -56,13 +57,13 @@ def fetch_city(session: requests.Session, settings: Settings, city: City) -> dic
 
 
 def save_raw(payload: dict[str, Any], path: Path) -> None:
-
+    """Write the API's answer to disk exactly as received, in readable JSON."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def fetch_all(settings: Settings, *, force: bool = False) -> int:
-
+    """Donwload every city. Returns the number of cities that failed."""
     failures = 0
     with requests.Session() as session:
         for city in settings.cities:
@@ -82,9 +83,3 @@ def fetch_all(settings: Settings, *, force: bool = False) -> int:
             )
 
     return failures
-
-
-
-
-
-
