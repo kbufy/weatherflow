@@ -8,6 +8,7 @@ from pathlib import Path
 
 from weatherflow.config import Settings, load_settings
 from weatherflow.extract import fetch_all
+from weatherflow.load import load_file
 from weatherflow.transform import transform_all
 
 logger = logging.getLogger("weatherflow")
@@ -33,6 +34,7 @@ def build_parser() -> argparse.ArgumentParser:
     fetch.add_argument("--force", action="store_true", help="download again even if files exist")
 
     commands.add_parser("transform", help="turn the raw files into one tidy CSV")
+    commands.add_parser("load", help="load the tidy CSV into the SQLite database")
 
     return parser
 
@@ -75,5 +77,12 @@ def main(argv: list[str] | None = None) -> int:
         output_path = settings.processed_dir / "daily_weather.csv"
         df.to_csv(output_path, index=False)
         logger.info("Wrote %d rows to %s", len(df), output_path)
+    elif args.command == "load":
+        csv_path = settings.processed_dir / "daily_weather.csv"
+        if not csv_path.is_file():
+            logger.error("No processed data at %s; run 'weatherflow transform' first", csv_path)
+            return 1
+        n_rows = load_file(settings.database_path, csv_path, settings.cities)
+        logger.info("Loaded %d rows into %s", n_rows, settings.database_path)
 
     return 0
