@@ -1,3 +1,4 @@
+"""Turn raw API answers into one tidy table: one row per city per day."""
 from __future__ import annotations
 
 import json
@@ -12,14 +13,14 @@ from weatherflow.extract import raw_path
 
 logger = logging.getLogger(__name__)
 
-
+# API name -> our column name. Units go in the name, so nobody has to guess.
 COLUMN_NAMES = {
     "time": "date",
     "temperature_2m_max": "temp_max_c",
     "temperature_2m_min": "temp_min_c",
-    "precipitation_sum":  "precipitation_mm",
+    "precipitation_sum": "precipitation_mm",
     "wind_speed_10m_max": "wind_max_kmh",
-    "sunshine_duration":  "sunshine_h"
+    "sunshine_duration": "sunshine_h",
 }
 SECONDS_PER_HOUR = 3600
 
@@ -32,15 +33,15 @@ def read_raw(path: Path) -> dict[str, Any]:
 def to_daily_frame(payload: dict[str, Any], city_name: str) -> pd.DataFrame:
     """One city's API answer -> a DataFrame with one row per day."""
     daily = payload["daily"]
-    lenghts = {name: len(values) for name, values in daily.items()}
-    if len(set(lenghts.values())) != 1:
-        raise ValueError(f"{city_name}: daily lists have different lengths: {lenghts}")
+    lengths = {name: len(values) for name, values in daily.items()}
+    if len(set(lengths.values())) != 1:
+        raise ValueError(f"{city_name}: daily lists have different lengths: {lengths}")
 
     df = pd.DataFrame(daily).rename(columns=COLUMN_NAMES)
     df = df.assign(
         city=city_name,
         date=pd.to_datetime(df["date"]).dt.date,
-        sunshine_h=(df["sunshine_h"] / SECONDS_PER_HOUR).round(2)
+        sunshine_h=(df["sunshine_h"] / SECONDS_PER_HOUR).round(2),
     )
 
     missing = int(df.drop(columns=["city", "date"]).isna().sum().sum())
@@ -56,9 +57,7 @@ def transform_all(settings: Settings) -> pd.DataFrame:
     for city in settings.cities:
         path = raw_path(settings.raw_dir, city, settings.start_date, settings.end_date)
         if not path.exists():
-            raise FileExistsError(f"No raw data for {city.name}; run `weatherflow fetch` first")
+            raise FileNotFoundError(f"No raw data for {city.name}; run `weatherflow fetch` first")
         frames.append(to_daily_frame(read_raw(path), city.name))
 
     return pd.concat(frames, ignore_index=True)
-
-

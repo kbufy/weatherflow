@@ -15,7 +15,7 @@ def payload() -> dict:
             "temperature_2m_min": [-3.0, -4.1, -1.0],
             "precipitation_sum": [0.0, 2.3, 0.4],
             "wind_speed_10m_max": [12.0, 20.1, 9.5],
-            "sunshine_duration": [7200.0, 0.0, 1800.0]
+            "sunshine_duration": [7200.0, 0.0, 1800.0],
         }
     }
 
@@ -30,7 +30,7 @@ def test_columns_are_renamed_with_units(payload: dict) -> None:
         "temp_min_c",
         "precipitation_mm",
         "wind_max_kmh",
-        "sunshine_h"
+        "sunshine_h",
     ]
 
 

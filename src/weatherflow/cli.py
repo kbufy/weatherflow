@@ -6,8 +6,6 @@ import argparse
 import logging
 from pathlib import Path
 
-from openpyxl.styles.builtins import output
-
 from weatherflow.config import Settings, load_settings
 from weatherflow.extract import fetch_all
 from weatherflow.transform import transform_all
