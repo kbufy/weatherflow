@@ -64,3 +64,5 @@ def test_missing_values_become_null(conn, days) -> None:
 def test_negative_precipitation_is_rejected(conn, days) -> None:
     with pytest.raises(sqlite3.IntegrityError):
         load_days(conn, days.assign(precipitation_mm=[-1.0, 0.0]), CITIES)
+
+    assert count_rows(conn) == 0
