@@ -22,6 +22,7 @@ class Settings:
     start_date: date
     end_date: date
     raw_dir: Path
+    processed_dir: Path
     database_path: Path
     report_dir: Path
     cities: tuple[City, ...]
@@ -39,6 +40,7 @@ def load_settings(config_path: Path) -> Settings:
         start_date=raw["period"]["start_date"],
         end_date=raw["period"]["end_date"],
         raw_dir=base_dir / raw["paths"]["raw_dir"],
+        processed_dir=base_dir / raw["paths"]["processed_dir"],
         database_path=base_dir / raw["paths"]["database"],
         report_dir=base_dir / raw["paths"]["report_dir"],
         cities=tuple(City(**city) for city in raw["cities"]),

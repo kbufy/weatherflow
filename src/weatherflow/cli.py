@@ -6,8 +6,11 @@ import argparse
 import logging
 from pathlib import Path
 
+from openpyxl.styles.builtins import output
+
 from weatherflow.config import Settings, load_settings
 from weatherflow.extract import fetch_all
+from weatherflow.transform import transform_all
 
 logger = logging.getLogger("weatherflow")
 
@@ -30,6 +33,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     fetch = commands.add_parser("fetch", help="download raw weather data for every city")
     fetch.add_argument("--force", action="store_true", help="download again even if files exist")
+
+    commands.add_parser("transform", help="turn the raw files into one tidy CSV")
 
     return parser
 
@@ -62,5 +67,15 @@ def main(argv: list[str] | None = None) -> int:
         if failures:
             logger.error("%d of %d cities failed", failures, len(settings.cities))
             return 1
+    elif args.command == "transform":
+        try:
+            df = transform_all(settings)
+        except FileNotFoundError as error:
+            logger.error("%s", error)
+            return 1
+        settings.processed_dir.mkdir(parents=True, exist_ok=True)
+        output_path = settings.processed_dir / "daily_weather.csv"
+        df.to_csv(output_path, index=False)
+        logger.info("Wrote %d rows to %s", len(df), output_path)
 
     return 0

@@ -16,6 +16,7 @@ end_date = 2024-01-31
 
 [paths]
 raw_dir = "data/raw"
+processed_dir = "data/processed"
 database = "data/weather.db"
 report_dir = "output"
 
