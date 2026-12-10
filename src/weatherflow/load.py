@@ -35,6 +35,7 @@ UPSERT_DAY = """
         sunshine_h = excluded.sunshine_h
 """
 
+
 def connect(db_path: Path) -> sqlite3.Connection:
     """Open the database, creating its folder and tables if they don't exist yet."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -58,7 +59,7 @@ def load_days(conn: sqlite3.Connection, df: pd.DataFrame, cities: tuple[City, ..
                 row.temp_min_c,
                 row.precipitation_mm,
                 row.wind_max_kmh,
-                row.sunshine_h
+                row.sunshine_h,
             )
             for row in df.itertuples(index=False)
         ]

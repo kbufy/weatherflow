@@ -1,4 +1,5 @@
 """Turn raw API answers into one tidy table: one row per city per day."""
+
 from __future__ import annotations
 
 import json
