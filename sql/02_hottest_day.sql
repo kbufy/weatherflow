@@ -6,7 +6,7 @@ WITH ranked AS (
         w.temp_max_c,
         ROW_NUMBER() OVER (
             PARTITION BY w.city_id
-            ORDER BY w.temp_max_c ASC
+            ORDER BY w.temp_max_c DESC
         ) AS rank_in_city
     FROM daily_weather AS w
     JOIN cities AS c ON c.city_id = w.city_id
