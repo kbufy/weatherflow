@@ -42,6 +42,7 @@ def add_temperature_chart(ws: Worksheet) -> None:
     chart.title = "Average daily maximum temperature by month"
     chart.y_axis.title = "°C"
     chart.x_axis.title = "Month"
+    # without these two lines, recent Excel hides the axes
     chart.x_axis.delete = False
     chart.y_axis.delete = False
     cities = Reference(ws, min_col=2, max_col=last_col, min_row=1, max_row=last_row)
