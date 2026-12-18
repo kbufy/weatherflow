@@ -19,6 +19,7 @@ raw_dir = "data/raw"
 processed_dir = "data/processed"
 database = "data/weather.db"
 report_dir = "output"
+sql_dir = "sql"
 
 [[cities]]
 name = "Warsaw"

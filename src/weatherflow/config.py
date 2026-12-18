@@ -25,6 +25,7 @@ class Settings:
     processed_dir: Path
     database_path: Path
     report_dir: Path
+    sql_dir: Path
     cities: tuple[City, ...]
 
 
@@ -43,6 +44,7 @@ def load_settings(config_path: Path) -> Settings:
         processed_dir=base_dir / raw["paths"]["processed_dir"],
         database_path=base_dir / raw["paths"]["database"],
         report_dir=base_dir / raw["paths"]["report_dir"],
+        sql_dir=base_dir / raw["paths"]["sql_dir"],
         cities=tuple(City(**city) for city in raw["cities"]),
     )
     _validate(settings)
