@@ -23,7 +23,7 @@ def run_query(conn: sqlite3.Connection, sql_path: Path) -> pd.DataFrame:
 
 
 def style_sheet(ws: Worksheet) -> None:
-    """Bold coloured header, column widths that fit, frozen header row, filters."""
+    """Bold colored header, column widths that fit, frozen header row, filters."""
     for cell in ws[1]:
         cell.font = HEADER_FONT
         cell.fill = HEADER_FILL

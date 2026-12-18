@@ -9,6 +9,7 @@ from pathlib import Path
 from weatherflow.config import Settings, load_settings
 from weatherflow.extract import fetch_all
 from weatherflow.load import load_file
+from weatherflow.report import build_report
 from weatherflow.transform import transform_all
 
 logger = logging.getLogger("weatherflow")
@@ -35,6 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     commands.add_parser("transform", help="turn the raw files into one tidy CSV")
     commands.add_parser("load", help="load the tidy CSV into the SQLite database")
+    commands.add_parser("report", help="build the Excel report from the database")
 
     return parser
 
@@ -84,5 +86,13 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         n_rows = load_file(settings.database_path, csv_path, settings.cities)
         logger.info("Loaded %d rows into %s", n_rows, settings.database_path)
+    elif args.command == "report":
+        if not settings.database_path.is_file():
+            logger.error("No database at %s; run 'weatherflow load' first", settings.database_path)
+            return 1
+        year = settings.start_date.year
+        output_path = settings.report_dir / f"weather_report_{year}.xlsx"
+        build_report(settings.database_path, settings.sql_dir, output_path)
+        logger.info("Report written to %s", output_path)
 
     return 0
