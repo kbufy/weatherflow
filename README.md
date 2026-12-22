@@ -30,7 +30,7 @@ The report appears in `output/`. Cities, dates and paths are set in `config.toml
 
 ## Example findings (2024)
 Given four localities - Lisbon, Oslo, Rome, Warsaw:
-- Hottest day was recorded in Rome on 20th June (38.9 C)
+- Hottest day was recorded in Rome on 20th June (38.9 C°)
 - The longest streak of days without precipitation occurred in Lisbon from 30th July to 17th September (50 days)
 - The most sunshine was recorded in Oslo in May
 
