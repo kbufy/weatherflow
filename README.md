@@ -3,16 +3,17 @@
 A small data pipeline that downloads daily weather for several cities, stores it in SQLite, analyses it with SQL and produces a formatted Excel report.
 
 ![report.png](docs/report.png)
-(docs/report.png)
+[Image blocked: Excel report with a monthly temperature chart]
 
 ## Why
 
-The main objective of the project is to retrieve abstract data from a database and convert it into a readable Excel format. It therefore covers training in SQLite and Python, including the use of the openpyxl, pandas, and pytest libraries.
+The main objective of the project is to retrieve abstract data from a weather API and turns it into a database and an Excel report. Therefore, it covers training in SQLite and Python, including the use of the openpyxl, pandas, and pytest libraries.
+
 ## Quick start
 
 Requires [uv](https://docs.astral.sh/uv/).
 
-    git clone https://github.com/<your-username>/weatherflow.git
+    git clone https://github.com/kbufy/weatherflow.git
     cd weatherflow
     uv sync
     uv run weatherflow run
@@ -30,9 +31,9 @@ The report appears in `output/`. Cities, dates and paths are set in `config.toml
 
 ## Example findings (2024)
 Given four localities - Lisbon, Oslo, Rome, Warsaw:
-- Hottest day was recorded in Rome on 20th June (38.9 C°)
+- Hottest day was recorded in Rome on 20th June (38.9 °C)
 - The longest streak of days without precipitation occurred in Lisbon from 30th July to 17th September (50 days)
-- The most sunshine was recorded in Oslo in May
+- The most sunshine was recorded in Oslo in May (431 hours)
 
 ## Tech
 

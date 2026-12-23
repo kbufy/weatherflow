@@ -1,4 +1,4 @@
-"""Command-line interface: 'weatherflow <command>."""
+"""Command-line interface: 'weatherflow <command>'."""
 
 from __future__ import annotations
 
@@ -41,6 +41,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def show_config(settings: Settings) -> int:
+    """Log the main settings so they can be checked."""
     logger.info("Period: %s to %s", settings.start_date, settings.end_date)
     logger.info("Cities: %s", ", ".join(city.name for city in settings.cities))
     logger.info("Raw data folder: %s", settings.raw_dir)
@@ -49,6 +50,7 @@ def show_config(settings: Settings) -> int:
 
 
 def run_fetch(settings: Settings, *, force: bool = False) -> int:
+    """Download raw data for every city and return 1 if any city fails."""
     failures = fetch_all(settings, force=force)
     if failures:
         logger.error("%d of %d cities failed", failures, len(settings.cities))
@@ -57,6 +59,7 @@ def run_fetch(settings: Settings, *, force: bool = False) -> int:
 
 
 def run_transform(settings: Settings) -> int:
+    """Turn the raw files into one tidy CSV."""
     try:
         df = transform_all(settings)
     except FileNotFoundError as error:
@@ -70,6 +73,7 @@ def run_transform(settings: Settings) -> int:
 
 
 def run_load(settings: Settings) -> int:
+    """Load the tidy CSV into the SQLite database."""
     csv_path = settings.processed_dir / "daily_weather.csv"
     if not csv_path.is_file():
         logger.error("No processed data at %s; run 'weatherflow transform' first", csv_path)
@@ -80,6 +84,7 @@ def run_load(settings: Settings) -> int:
 
 
 def run_report(settings: Settings) -> int:
+    """Build the Excel report from the database."""
     if not settings.database_path.is_file():
         logger.error("No database at %s; run 'weatherflow load' first", settings.database_path)
         return 1
@@ -99,6 +104,7 @@ def run_all(settings: Settings) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Read the command and the config, then run the chosen step."""
     args = build_parser().parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if args.verbose else logging.INFO,
